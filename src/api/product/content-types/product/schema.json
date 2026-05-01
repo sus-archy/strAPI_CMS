@@ -1,0 +1,73 @@
+{
+  "kind": "collectionType",
+  "collectionName": "products",
+  "info": {
+    "singularName": "product",
+    "pluralName": "products",
+    "displayName": "Product"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Name": {
+      "type": "string",
+      "required": true
+    },
+    "ProductNumbers": {
+      "type": "integer",
+      "required": true
+    },
+    "ProductImage": {
+      "type": "media",
+      "multiple": true,
+      "required": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "Name"
+    },
+    "Description": {
+      "type": "text"
+    },
+    "Price": {
+      "type": "string",
+      "required": true
+    },
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::category.category",
+      "inversedBy": "products"
+    },
+    "stockStatus": {
+      "type": "enumeration",
+      "enum": [
+        "In Stock",
+        "Low Stock",
+        "Out of Stock",
+        "Pre-order"
+      ]
+    },
+    "Feature": {
+      "type": "boolean"
+    },
+    "Active": {
+      "type": "boolean",
+      "default": true
+    },
+    "Materials": {
+      "type": "string"
+    },
+    "Dimentions": {
+      "type": "string"
+    }
+  }
+}
